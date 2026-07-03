@@ -55,3 +55,16 @@ The Makefile copies it automatically into each language folder before building.
   \cventry{date}{location}{dot-color}{title}{company}{description}
   ```
   Use `dotgreen` for current job, `dotgray` for past ones.
+
+---
+
+<!-- portfolio-gallery:start -->
+## Gallery
+
+<p align="center">
+  <img src="readme-images/Miquel_169.png" width="48%" />
+  <img src="readme-images/Curriculum%20(1)_169.png" width="48%" />
+  <img src="readme-images/Curriculum%20(2)_169.png" width="48%" />
+  <img src="readme-images/Curriculum%20(3)_169.png" width="48%" />
+</p>
+<!-- portfolio-gallery:end -->
