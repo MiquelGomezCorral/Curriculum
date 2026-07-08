@@ -62,9 +62,9 @@ The Makefile copies it automatically into each language folder before building.
 ## Gallery
 
 <p align="center">
-  <img src="readme-images/Miquel_169.png" width="48%" />
-  <img src="readme-images/Curriculum%20(1)_169.png" width="48%" />
-  <img src="readme-images/Curriculum%20(2)_169.png" width="48%" />
-  <img src="readme-images/Curriculum%20(3)_169.png" width="48%" />
+  <img src="readme-images/Curriculum%20(1)_169.png" alt="Curriculum (1)" width="48%" />
+  <img src="readme-images/Curriculum%20(2)_169.png" alt="Curriculum (2)" width="48%" />
+  <img src="readme-images/Curriculum%20(3)_169.png" alt="Curriculum (3)" width="48%" />
+  <img src="readme-images/Miquel_169.png" alt="Miquel" width="48%" />
 </p>
 <!-- portfolio-gallery:end -->
