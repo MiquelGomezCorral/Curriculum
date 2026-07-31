@@ -37,7 +37,7 @@
 \definecolor{cvdarkblue}{RGB}{56, 94, 135}    % Name
 \definecolor{cvgray}{RGB}{100, 100, 100}      % Date/location text
 \definecolor{cvlightgray}{RGB}{220, 220, 220} % Lines/rules
-\definecolor{cvbgright}{RGB}{221, 234, 248}   % Right column background
+\definecolor{cvbgright}{RGB}{237, 245, 252}   % Right column background
 \definecolor{dotgreen}{RGB}{123, 201, 122}      % Active/current job dot
 \definecolor{dotlightgreen}{RGB}{176, 232, 162}      % Active/current job dot
 \definecolor{dotgray}{RGB}{180, 180, 180}     % Past job dot
