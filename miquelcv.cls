@@ -31,10 +31,10 @@
 \usetikzlibrary{shapes.geometric, positioning}
 
 %% ─── COLORS ─────────────────────────────────────────────────────────────────
-\definecolor{cvblue}{RGB}{70, 130, 180}       % Section titles / headings
+\definecolor{cvblue}{RGB}{96, 155, 195}       % Section titles / headings
 \definecolor{cvlightblue}{RGB}{194, 208, 227}       % Section titles / headings
 \definecolor{cvlighterblue}{RGB}{216, 232, 250}       % Section titles / headings
-\definecolor{cvdarkblue}{RGB}{31, 73, 125}    % Name
+\definecolor{cvdarkblue}{RGB}{56, 94, 135}    % Name
 \definecolor{cvgray}{RGB}{100, 100, 100}      % Date/location text
 \definecolor{cvlightgray}{RGB}{220, 220, 220} % Lines/rules
 \definecolor{cvbgright}{RGB}{221, 234, 248}   % Right column background
@@ -65,7 +65,7 @@
   {\color{cvblue}\large\bfseries\MakeUppercase{#1}}%
   \vspace{4pt}%
   {\color{cvlightgray}\hrule height 0.8pt}%
-  \vspace{4pt}%
+  \vspace{6pt}%
 }
 
 %% ─── TIMELINE ────────────────────────────────────────────────────────────────
@@ -135,13 +135,34 @@
     \hfill {\small\color{cvgray}#2, \textit{\small #1}}%
     \par\vspace{2pt} {\footnotesize #6}}%
   \end{tabular}%
-  \vspace{6pt}%
+  \vspace{0pt}%
 }
 
-%% ─── TECH STACK (for use inside \cventry descriptions) ──────────────────────
+%% ─── EXPERIENCE TAGS ─────────────────────────────────────────────────────────
+\newcommand{\softskills}[1]{%
+  \par\vspace{0pt}%
+  {\scriptsize\color{cvgray}#1}%
+  \par\vspace{0pt}%
+}
+
+\newcommand{\techchip}[1]{%
+  \tikz[baseline=(chip.base)]\node (chip)[
+    rounded corners=1.5pt,
+    fill=cvbgright,
+    inner xsep=4pt,
+    inner ysep=0pt,
+    minimum height=2.7ex,
+    align=center,
+    outer sep=0pt,
+    text=cvdarkblue,
+    font=\scriptsize
+  ] {#1};%
+}
+
 \newcommand{\techstack}[1]{%
   \par\vspace{0pt}%
-  {\footnotesize\textbf{Tecnologías:} #1}%
+  {\footnotesize#1}%
+  \par\vspace{0pt}%
 }
 
 %% ─── CONTACT ITEM ───────────────────────────────────────────────────────────
