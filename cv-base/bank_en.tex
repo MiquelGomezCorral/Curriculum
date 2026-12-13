@@ -1,0 +1,187 @@
+%% ════════════════════════════════════════════════════════════════════════════
+%%  SWAP BANK (English). Not compiled: copy blocks from here into a CV.
+%%
+%%  New application in three steps
+%%    1. Copy cv_en.tex to ../applications/<name>/cv_en.tex and add this as its first line:
+%%         \makeatletter\def\input@path{{../../cv-base/}}\makeatother
+%%    2. Edit only the SWAP blocks, using the pieces below.
+%%    3. Build twice, from inside that folder (the class is found by relative path):
+%%         lualatex cv_en.tex
+%%  Order of work: a change that is true for every application goes into cv-base first,
+%%  then into the application.
+%%
+%%  What may change per application
+%%    - Headline and summary, PDF title and keywords.
+%%    - Bullets inside a job: which ones show, their order, which true detail leads, and the
+%%      ad's own word when it names the same thing you did ("internal tools" for "internal
+%%      application", "data products" for "pipelines").
+%%    - Skills: which rows and items, and their order. The "Agentic development" row is
+%%      optional: leave it out where the employer wants to see that you write the code
+%%      yourself (student, junior and graduate programmes).
+%%    - Projects: the ones that fit the role, best fit first, as many as page two holds.
+%%  What stays still
+%%    - Section order. Experience first, then Education, in every application. Awards,
+%%      Skills, Languages and Courses keep their place too; one of these small sections
+%%      moves only when the ad clearly calls for it.
+%%    - Entries. No job or internship the base does not have, unless the ad asks for exactly
+%%      that work. An old, unrelated internship adds nothing.
+%%  How to word any line: writing-guide.md owns the wording rules. Read it before writing.
+%%  What never changes
+%%    - Job titles, employers, dates, degree names, grades, measured numbers.
+%%    - No tool, language or level you could not defend for two minutes in an interview.
+%%    - Measured results come from the project's own files (paper, notebook, results file).
+%%    - The Vidext time savings are your own estimates, never measurements: they always
+%%      carry the word "estimated". Basis to defend them: an account manager with about
+%%      4 meetings a day saves 12-15 min of notes per meeting plus 10 min of morning
+%%      preparation, so about an hour a day; other automations, about 5 hours a week.
+%% ════════════════════════════════════════════════════════════════════════════
+
+\endinput
+
+%% ─── HEADLINES ──────────────────────────────────────────────────────────────
+% Default
+AI \& Machine Learning Engineer
+% LLM / agents roles
+AI Engineer\cvsep LLM agents and automation
+% Classic ML / computer vision roles
+Machine Learning Engineer\cvsep computer vision and NLP
+% Data roles, internships, graduate programmes
+MSc in Artificial Intelligence\cvsep Python, data and machine learning
+% Research roles, PhD
+MSc in Artificial Intelligence\cvsep reinforcement learning and computer vision
+
+%% ─── SUMMARIES ──────────────────────────────────────────────────────────────
+% Default (industry AI engineer). Leads with model training, the work the owner wants more of.
+AI engineer with an MSc in Artificial Intelligence and two years in industry. I began at Solver AI, training
+machine-learning models and neural networks for clients, and then moved to Vidext, where I work on an LLM product,
+its agent harness and internal automation. I did both while studying, which included an exchange semester at EPFL
+and ended with a master's thesis in reinforcement learning.
+
+% LLM / agents
+AI engineer on an LLM product, where I do the harness and prompt engineering for the agent that drives it and build
+agents that automate company work. Before that I spent a year at Solver AI training machine-learning models for
+clients, and I did both while completing an MSc in Artificial Intelligence.
+
+% Data / graduate / summer programmes. The last sentence names the two projects nearest the employer's field.
+AI engineer with an MSc in Artificial Intelligence and two years in industry. I began at Solver AI, where I developed
+machine-learning models in Python from clients' raw data, and then moved to Vidext, where I build internal tools and
+automation and now work on its LLM product. I did both while studying, which included an exchange semester at EPFL
+and ended with a master's thesis in reinforcement learning. My personal and university projects include extracting roads from
+satellite images and simulating the evacuation of a building.
+
+% Research (the one summary where the academic record belongs)
+MSc in Artificial Intelligence with a master's thesis on generating reward machines for reinforcement learning and a
+bachelor's thesis, awarded honours, on visual document understanding. I studied a semester at EPFL, received the award
+for the best academic record of my cohort, and spent two years applying the same methods in industry.
+
+%% ─── VIDEXT, AI AUTOMATION ENGINEER: BULLETS BY ANGLE ───────────────────────
+% Product and LLM angle (default: these two lead)
+\item Develop the company's core product, an \textbf{LLM agent} that generates complete courses and learning units on any topic.
+\item \textbf{Harness and prompt engineering} for that agent, adapting and tuning the harness it runs on until its output is reliable.
+% Same work in one line, for when automation leads
+\item Develop the company's core product, an \textbf{LLM agent} that generates complete courses, with a focus on harness and prompt engineering.
+% Automation angle
+\item Built \textbf{LLM agents} and \textbf{automation pipelines} for internal teams (agent orchestration, MCP tools, Vercel AI SDK), saving each user an estimated 5 hours a week.
+\item Automated daily briefings, post-meeting summaries and a per-meeting Q\&A chat for the B2B account managers, saving each of them an estimated hour a day.
+\item Set up a daily health check and a weekly report that monitor product performance.
+% Data / internal tools angle (the ad's word for the same pipelines)
+\item Built \textbf{internal tools} and \textbf{automation pipelines} for the company's teams, saving each user an estimated 5 hours a week.
+% Extra detail, when the ad names these
+\item \textbf{Agent orchestration} with MCP tools, LLM integration through the Vercel AI SDK and file management.
+\item Evaluate prompts and agent behaviour with Braintrust.
+\item Bring AI know-how to other teams to improve company processes and build new solutions.
+
+%% ─── SOLVER AI, AI ENGINEER: BULLETS BY ANGLE ───────────────────────────────
+% ML engineer angle (default)
+\item Developed \textbf{AI models} from scratch on client data, such as a predictor of whether an industrial process's output will pass lab acceptance tests (94\%+ F1 score).
+\item Built a \textbf{parser} that extracts teachers, groups and subjects from school timetables in arbitrary formats, recovering 97\%+ of the required data.
+\item Took over a failing legacy project, fixed its code, database and data, and started building its replacement.
+\item Fine-tuned language and computer-vision models, and wrote my \textbf{bachelor's thesis} at the company on document information extraction.
+% Data angle (replaces the first bullet)
+\item Developed \textbf{AI models} in \textbf{Python} from clients' raw data, such as a predictor of whether an industrial process's output will pass lab acceptance tests (94\%+ F1 score).
+% Research angle
+\item Wrote my \textbf{bachelor's thesis} at the company, awarded honours, comparing Azure OCR with an LLM (95.2\% F1), DONUT (97.2\%) and a fine-tuned OCR model (98.6\%) for extracting structured data from documents.
+
+%% ─── OPTIONAL EXPERIENCE ENTRIES ────────────────────────────────────────────
+% Only for an ad that asks for ERP or business software. Old and unrelated otherwise: leave it out.
+\cventry{Sep 2022 - Mar 2023}{Valencia, Spain}{dotgray}%
+  {University Internship}{Lãberit}%
+  {\techstack{\techchip{Microsoft Dynamics NAV}}
+   \vspace{4pt}
+   \begin{itemize}[nosep, left=0pt]
+    \item Developed and managed extensions for the Microsoft Dynamics NAV (Navision) ERP.
+   \end{itemize}}
+
+% Only for an ad that asks for teaching or tutoring
+\cventry{Sep 2023 - Jun 2024}{Valencia, Spain}{dotgray}%
+  {Tutor}{Punt i Seguit}%
+  {\begin{itemize}[nosep, left=0pt]
+    \item Taught secondary-school students.
+   \end{itemize}}
+
+% Only for an ad that asks for image editing or freelance work
+\cventry{Jan 2022 - Jun 2024}{Remote}{dotgray}%
+  {Freelance Image Editor}{Fiverr}%
+  {\begin{itemize}[nosep, left=0pt]
+    \item Edited images for clients worldwide with Photoshop and GIMP.
+   \end{itemize}}
+
+%% ─── PROJECTS NOT IN THE BASE ───────────────────────────────────────────────
+\cvproject{Spanish to Esperanto translator}{Machine translation}%
+  {\techstack{\techchip{Python} \techchip{Transformers} \techchip{NLLB} \techchip{Fine-tuning}}
+   \vspace{3pt}
+   Translates Spanish into Esperanto, a language pair with little training data. A fine-tuned NLLB model
+   clearly beat a prompted LLM (25.4 against 4.6 BLEU).
+   \cvcode{https://github.com/MiquelGomezCorral/TA-Spanish-Esperanto-Translator}}
+
+\cvproject{Tetris agent}{Reinforcement learning}%
+  {\techstack{\techchip{Python} \techchip{PyTorch} \techchip{PPO} \techchip{Reinforcement learning}}
+   \vspace{3pt}
+   Trained an agent with PPO to play Tetris. \cvcode{https://github.com/MiquelGomezCorral/TurboMino-Tetris-AI-BOT}}
+
+\cvproject{maikol-utils}{Open source, PyPI}%
+  {\techstack{\techchip{Python} \techchip{Packaging}}
+   \vspace{3pt}
+   My Python utility package, published on PyPI and reused across my projects.
+   \cvcode{https://github.com/MiquelGomezCorral/maikol-utils}}
+
+% Measured results left out of the base descriptions, to add only where the role is about them:
+%   FARM: agents trained on its machines learned 43 of 60 tasks, against 29 with a rebuilt ARM-FM baseline.
+%   Visual document understanding: F1 on 100 documents, Azure OCR with LLM 95.2%, DONUT 97.2%.
+%   Face detection: 98.3% true-positive rate, no false positives on 2.5 million test crops, 53 to 72 FPS.
+%   Road extraction: 48 runs; best FPN, 0.62 IoU and 0.76 Dice.
+%   Voice assistant: 30 questions; local 11 s against cloud 33 s; right answers 63% against 83%.
+%   Crowd evacuation: mall layout, 200 agents, 1 to 4 exits cut evacuation time 56%, 4 to 8 a further 5%.
+% Brain-tumour project: no score on the CV and no repository link.
+
+%% ─── WHICH PROJECTS FOR WHICH ROLE ──────────────────────────────────────────
+% LLM / agents:      FARM (thesis), Voice assistant, Visual document understanding
+% Computer vision:   Visual document understanding, Face detection, Road extraction, Brain-tumour
+% NLP / multimodal:  EXIST, Voice assistant, Spanish to Esperanto translator
+% RL / research:     FARM (thesis), Tetris agent, Brain-tumour
+% Data / analysis:   Road extraction, Visual document understanding, Crowd evacuation
+% Infrastructure, transport, public sector: Road extraction, Crowd evacuation, Face detection
+
+%% ─── SKILL ROWS ─────────────────────────────────────────────────────────────
+% Data roles: lead with these two
+\skillrow{Languages}{Python, SQL, TypeScript, JavaScript, C, C++, Java, C\#}
+\skillrow{Data and analysis}{Pandas, NumPy, Matplotlib, Plotly, scikit-learn}
+% AI engineering and software roles (in the base). Leave it out where the employer wants to see
+% that you write the code yourself, such as student and junior programmes.
+\skillrow{Agentic development}{end-to-end feature delivery with coding agents (Claude Code, Codex, Pi) on my own multi-agent
+  setup. From agreed requirements and design, they implement, review, iterate and live-test unattended until my final verification}
+% Web / product roles: move this row up
+\skillrow{Web}{React, Next.js, TypeScript, Tailwind CSS, Zustand, FastAPI}
+
+%% ─── EXTRAS ─────────────────────────────────────────────────────────────────
+% Work authorisation, for jobs outside Spain: it goes in the header, after the city.
+% The summary carries no availability or working-language sentence.
+Valencia, Spain (EU citizen)\cvsep
+
+% Engagement and interests, when the ad asks about the person (graduate and summer programmes)
+\cvsection{Engagement and Interests}
+\begin{cvlist}
+  \item \textbf{Tutor} for secondary-school students at Punt i Seguit, Sep 2023 - Jun 2024.
+  \item \textbf{Open source:} maikol-utils, my Python utility package on PyPI.
+  \item \textbf{Freelance image editor} on Fiverr, 2022 - 2024.
+\end{cvlist}

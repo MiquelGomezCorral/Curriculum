@@ -1,69 +1,60 @@
 # AGENTS.md — Miquel CV (LaTeX)
 
-## Repo is flattened, docs are stale
+## Layout
 
-- `README.md` & `Makefile` describe `shared/`, `es/`, `en/` subdirectories.
-- **Actual layout**: everything at root. `es/`, `en/`, `shared/` dirs do not exist.
-- Template is in `cv-latex.tar.gz` (the original structure).
+| Path | Purpose |
+|---|---|
+| `cv-base/cv_en.tex` | Base CV, English: one column, two pages. The Spanish one is not rebuilt yet. |
+| `cv-base/miquelcv.cls` | The class. One copy; every CV loads this one. |
+| `cv-base/writing-guide.md` | How every line is worded. Read it before writing or changing any CV text; it wins over any general writing skill. |
+| `cv-base/bank_en.tex` | Swap bank: other headlines, summaries, bullets and projects, plus the tailoring rules. Not compiled. |
+| `applications/<name>/` | One folder per application: `cv_en.tex`, its PDF, `job-ad.md`. |
+| `cv_en.pdf`, `cv_es.pdf` (root) | Published PDFs. The portfolio site downloads them from `main` by this exact path: do not move or rename them. Still the old one-page version. |
+| `cv-old/` | Old two-column sources (`cv_en.tex`, `cv_es.tex`, their class), the broken `Makefile` and `cv-latex.tar.gz`. Kept until the Spanish version is rebuilt. |
+| `Miquel.png` | Profile photo, not used in the CV. |
 
 ## Build
 
-Makefile targets exist but *will fail* because they `cd` into missing dirs.
-
-**Working commands** (compile directly):
+Run from inside the folder of the `.tex` file, twice (the timeline needs two passes):
 
 ```sh
-lualatex cv_en.tex
-lualatex cv_es.tex
+cd cv-base && lualatex cv_en.tex && lualatex cv_en.tex
+cd applications/<name> && lualatex cv_en.tex && lualatex cv_en.tex
 ```
 
-Or use `latexmk`:
+- An application file starts with `\makeatletter\def\input@path{{../../cv-base/}}\makeatother`.
+  It finds the class by relative path, so building from another folder fails.
+- pdfLaTeX also works.
+- Clean up with `rm *.aux *.log *.out`. PDFs are tracked: `*.pdf` is not ignored.
 
-```sh
-latexmk -pdf -pdflatex="lualatex -interaction=nonstopmode -halt-on-error" cv_en.tex
-```
+## New application
 
-Requires `latexmk`, `lualatex`, and TeX Live with: `fontawesome5`, `paracol`, `tikz`, `geometry`, `xcolor`, `parskip`, `hyperref`, `graphicx`, `enumitem`, `microtype`, `ifthen`, `etoolbox`, `dashrule`, `calc`.
+The steps are at the top of `cv-base/bank_en.tex`. Edit only the blocks marked `SWAP`.
+Job titles, employers, dates, degree names and numbers never change.
 
-## Class file
+## Class
 
-`miquelcv.cls` — custom class defining colors, layout, and commands.
+- `\cventry{date}{location}{dot-color}{title}{company}{description}`: `dotgreen` for the
+  current job, `dotgray` for past ones. Location and company may be empty.
+- `\cvproject{name}{context}{description}`, `\cvsection{Title}`, `\skillrow{Label}{items}`,
+  `\techstack{\techchip{..}}`, and the `cvlist` environment.
+- `\cvlink{\faLinkedin}{LinkedIn}{url}{handle}`: header link with an icon. People see icon and
+  handle; the full URL is the link target.
+- `\newtimeline` before a group of `\cventry`, `\drawtimelinelines` after it. A timeline must
+  stay on one page.
 
-### `\cventry` signature
+## Why the layout is what it is
 
-```tex
-\cventry{date}{location}{dot-color}{title}{company}{description}
-```
+Each point fixes a text-extraction failure that was measured. Keep them.
 
-- `dotgreen` — current job
-- `dotgray` — past job
+- One column: every text reader gets the order a person does. Two columns never passed the
+  layout-mode readers.
+- No hyphenation, no f-ligatures, fonts with ToUnicode maps, tightly spaced chips, dates on
+  the title line.
+- Icons only through `\cvlink`: it gives each icon a text label (`ActualText`), so a reader gets
+  "LinkedIn: handle" or the icon's name, never a junk character. A bare icon glyph is not allowed.
+- Latin Modern stays: IBM Plex Sans under LuaLaTeX broke pypdf extraction.
 
-### Photo
+## Stale
 
-Makefile expects `shared/photo.jpg`. Actual file is `Miquel.png`. The `.tex` files reference `Miquel.png` directly.
-
-## Entrypoints
-
-| File | Purpose |
-|---|---|
-| `cv_en.tex` | English CV content |
-| `cv_es.tex` | Spanish CV content |
-| `miquelcv.cls` | Layout/color definitions |
-| `Miquel.png` | Profile photo |
-
-## State
-
-- No commits yet (empty git history on `main`).
-- MIT License.
-- `.gitignore` has `*.pdf` **commented out** — PDFs will be tracked if committed.
-- Clean artifacts: `make clean` also won't work without dirs. Manual: `rm *.aux *.log *.out *.synctex.gz *.fdb_latexmk *.fls` or `latexmk -C`.
-
-## Style conventions
-
-- `\cvsection{Title}` — blue uppercase section header with rule.
-- `\skillrow{Level}{techs...}` — skill list.
-- `\contactitem{label}{value}` — contact field.
-- `cvlist` environment — bullet list (right column).
-- Two-column layout via `paracol` with `\columnratio{0.63}`.
-- Right column has shaded bg via TikZ overlay (`cvbgright`).
-- Layout skill (tuning guide) at `.opencode/skills/cv-layout/SKILL.md`.
+`.opencode/skills/cv-layout/SKILL.md` and `.portfolio.yaml` still describe the old two-column layout.

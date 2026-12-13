@@ -1,55 +1,42 @@
 # CV — Miquel Gómez Corral
 
-LaTeX source for my CV in **Spanish** (`es/`) and **English** (`en/`).
+LaTeX source for my CV: one base version and a tailored copy per application.
 
 ## Repo Structure
 
 ```
-cv-latex/
-├── shared/
+├── cv-base/
+│   ├── cv_en.tex      ← Base CV (English)
 │   ├── miquelcv.cls   ← Custom class (colors, layout, commands)
-│   └── photo.jpg      ← Profile photo (place yours here)
-├── es/
-│   └── cv_es.tex      ← Spanish version
-├── en/
-│   └── cv_en.tex      ← English version
-├── Makefile
-├── .gitignore
-└── README.md
+│   └── bank_en.tex    ← Alternative blocks to swap in per application
+├── applications/
+│   └── <name>/        ← Tailored CV for one application
+├── cv-old/            ← Previous two-column version (English and Spanish)
+├── cv_en.pdf          ← Published PDFs
+└── cv_es.pdf
 ```
 
 ## Requirements
 
 - A TeX distribution with **LuaLaTeX** (TeX Live / MiKTeX)
-- Packages: `fontawesome5`, `paracol`, `tikz`, `geometry`, `xcolor`, `parskip`, `hyperref`, `graphicx`, `enumitem`, `microtype`, `ifthen`, `etoolbox`, `dashrule`, `calc`
+- Packages: `tikz`, `geometry`, `xcolor`, `parskip`, `hyperref`, `graphicx`, `enumitem`, `microtype`, `lmodern`, `ifthen`, `etoolbox`, `eso-pic`, `tabularx`, `multirow`, `dashrule`, `calc`
 
 > All packages are included in a standard **TeX Live** full install.
 
 ## Build
 
 ```bash
-# Both languages
-make
-
-# Single language
-make es
-make en
-
-# Clean build artifacts
-make clean
+cd cv-base
+lualatex cv_en.tex && lualatex cv_en.tex   # twice: the timeline needs two passes
 ```
 
-PDFs are output to `es/cv_es.pdf` and `en/cv_en.pdf`.
-
-## Photo
-
-Place your profile photo as `shared/photo.jpg`.  
-The Makefile copies it automatically into each language folder before building.
+An application builds the same way from inside its own folder, `applications/<name>/`.
 
 ## Customisation
 
-- **Colors / layout** → `shared/miquelcv.cls`
-- **Content** → `es/cv_es.tex` or `en/cv_en.tex`
+- **Colors / layout** → `cv-base/miquelcv.cls`
+- **Content** → `cv-base/cv_en.tex`
+- **A new application** → follow the three steps at the top of `cv-base/bank_en.tex`
 - Each `\cventry` call follows the signature:
   ```latex
   \cventry{date}{location}{dot-color}{title}{company}{description}
