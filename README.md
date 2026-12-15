@@ -7,13 +7,14 @@ LaTeX source for my CV: one base version and a tailored copy per application.
 ```
 ├── cv-base/
 │   ├── cv_en.tex      ← Base CV (English)
+│   ├── cv_es.tex      ← Base CV (Spanish)
+│   ├── cv_en.pdf      ← Published PDFs (the portfolio site downloads these)
+│   ├── cv_es.pdf
 │   ├── miquelcv.cls   ← Custom class (colors, layout, commands)
 │   └── bank_en.tex    ← Alternative blocks to swap in per application
 ├── applications/
 │   └── <name>/        ← Tailored CV for one application
-├── cv-old/            ← Previous two-column version (English and Spanish)
-├── cv_en.pdf          ← Published PDFs
-└── cv_es.pdf
+└── cv-old/            ← Previous two-column version, its PDFs and photos
 ```
 
 ## Requirements

@@ -11,10 +11,9 @@
 | `cv-base/bank_en.tex` | Swap bank: other headlines, summaries, bullets and projects, plus the tailoring rules. Not compiled. |
 | `applications/<name>/` | One folder per company with everything for that application: `cv_en.tex`, `cover_letter.tex`, `email.md`, form answers, `job-ad.md` and the built PDFs. No other person's email address goes in these files. |
 | `applications/build.sh` | `applications/build.sh <name>` builds that folder's CV and cover letter and refreshes the upload copies (`Miquel_Gomez_Corral_CV.pdf`, `Miquel_Gomez_Corral_Cover_Letter.pdf`). |
-| `cv_en.pdf`, `cv_es.pdf` (root) | Published PDFs. The portfolio site downloads them from `main` by this exact path: do not move or rename them. Still the old one-page version. |
-| `cv-old/` | Old two-column sources (`cv_en.tex`, `cv_es.tex`, their class), the broken `Makefile` and `cv-latex.tar.gz`. Kept as the source of the owner's earlier Spanish wording. |
+| `cv-base/cv_en.pdf`, `cv-base/cv_es.pdf` | Published PDFs. The portfolio site downloads the CV from `main` at `cv-base/cv_<locale>.pdf`: do not move or rename these two. |
+| `cv-old/` | Old two-column sources (`cv_en.tex`, `cv_es.tex`, their class), the old published PDFs, the profile photos, the broken `Makefile` and `cv-latex.tar.gz`. Kept as the source of the owner's earlier Spanish wording. |
 | `job-search/` | Profile, scoring rules and company catalogue for the `ai-job-search` toolkit; a toolkit clone links to these files. Read `job-search/README.md` first. Its `profile/CLAUDE.md` is the toolkit's instruction file, not a rule for this repository: CVs here always use `cv-base/miquelcv.cls`. |
-| `Miquel.png` | Profile photo, not used in the CV. |
 
 ## Build
 
