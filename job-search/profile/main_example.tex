@@ -1,0 +1,242 @@
+%% Example CV - Miquel Gómez Corral
+%% Comprehensive overview of all competencies, experience, and achievements.
+%% Use as a master reference when tailoring role-specific CVs.
+%%
+%% SETUP: Run /setup to populate this with your actual information.
+%% Compile with: lualatex main_example.tex
+%% (pdflatex often fails on modern MiKTeX with fontawesome5 font-expansion errors.)
+
+\documentclass[11pt,a4paper,sans]{moderncv}
+\moderncvstyle{banking}
+\moderncvcolor{blue}
+
+% Force the name and section headings to render in moderncv blue (color1).
+% Default banking leaves them black: moderncvstylebanking.sty's \colorlet
+% copies (not aliases) the pre-scheme accent colour, so the name colours are
+% frozen before \moderncvcolor runs. Re-let them after. \namefont is the hook
+% every name-style macro routes through, so this also works on moderncv 2.3.1
+% (Debian/Ubuntu apt), which has no \firstnamestyle/\lastnamestyle at all.
+\renewcommand*{\namefont}{\fontsize{34}{36}\bfseries\upshape}
+\colorlet{firstnamecolor}{color1}
+\colorlet{lastnamecolor}{color1}
+\colorlet{namecolor}{color1}
+\renewcommand*{\sectionstyle}[1]{{\sectionfont\color{color1}#1}}
+% Banking's awesome icon set renews \labelitemi as a FontAwesome circle whose
+% ToUnicode maps to U+1F7E4, so each bullet extracts as an emoji in the PDF
+% text layer that ATS parsers read. Use moderncv.cls's own text bullet instead.
+\renewcommand*{\labelitemi}{\strut\textcolor{color1}{\large\rmfamily\textbullet}}
+% \cventry sizes itself with \maincolumnwidth, which ignores the itemize indent
+% it is called from, so every entry overflowed the right margin by exactly 1em
+% (10.95pt at 11pt, an "Overfull \hbox" per entry). \linewidth is the width
+% actually available inside the item. Same definition as moderncvbodyiii.sty
+% otherwise; etoolbox (\ifboolexpr) is already loaded by moderncv.
+\makeatletter
+\renewcommand*{\cventry}[7][.25em]{%
+  \begin{tabular*}{\linewidth}{l@{\extracolsep{\fill}}r}%
+    \ifboolexpr{%
+      test {\ifstrempty{#4}}
+      and
+      test {\ifstrempty{#5}}}%
+      {}%
+      {{\bfseries #4} & {\bfseries #5}\\}%
+    {\itshape #3\ifstrempty{#6}{}{, #6}} & {\itshape #2}\\%
+  \end{tabular*}%
+  \ifx&#7&%
+  \else{\\%
+    \begin{minipage}{\linewidth}%
+      \small#7%
+    \end{minipage}}\fi%
+  \par\addvspace{#1}}
+\makeatother
+
+\usepackage[utf8]{inputenc}
+% pdflatex fallback only (the documented engine is lualatex, which skips this
+% branch). Without T1 font encoding pdflatex builds accented letters with
+% \accent, and the PDF text layer stores them decomposed - `e` + U+0300 rather
+% than U+00E8 - so an ATS keyword match on "Genève" fails while the page looks
+% right. moderncv 2.5 loads T1 itself under pdflatex; 2.3.1 (Debian/Ubuntu apt)
+% does not. \ifpdftex comes from iftex, which every moderncv version loads.
+\ifpdftex\usepackage[T1]{fontenc}\fi
+% moderncv loads hyperref itself in an \AtEndPreamble hook, so \hypersetup
+% must go in an \AtEndPreamble of our own: on moderncv < 2.4 a top-level
+% \usepackage{hyperref} clashes with the class's own
+% \RequirePackage[unicode]{hyperref}. From 2.4.0 the class passes its options
+% through \PassOptionsToPackage instead, which is what removes that clash.
+\AtEndPreamble{\hypersetup{
+    colorlinks=true,
+    linkcolor=blue,
+    filecolor=magenta,
+    urlcolor=blue,
+    pdftitle={Miquel Gómez Corral - CV},
+    % Keep pdfpagemode=UseNone: this block runs after moderncv's own
+    % \AtEndPreamble (moderncv.cls sets pdfpagemode there), so a FullScreen
+    % value here would win and open every CV in fullscreen presentation mode.
+    pdfpagemode=UseNone,
+}}
+\usepackage[scale=0.80]{geometry}
+\usepackage{import}
+
+% personal data
+\name{Miquel}{Gómez Corral}
+% If you have no address to list, DELETE this whole line. \address{}{}{} fails
+% with "There's no line here to end" on every moderncv version.
+\address{Valencia, Spain}{}{}
+% No phone line: the candidate lists no phone number. Never add one.
+\email{miquelgc2003@gmail.com}
+% Print the URLs as visible text: a hyperlink's target URL is not in the PDF text layer, so an ATS sees only the link text.
+% One URL per row: moderncv cannot wrap inside an \extrainfo item, so two real-length URLs on one line overflow the page.
+% No GitHub (or LinkedIn) profile? Delete its row and the \\ between the two rows.
+\extrainfo{\urlstyle{same}\begin{tabular}[t]{@{}c@{}}\href{https://www.linkedin.com/in/miquel-gomez-corral}{\nolinkurl{https://www.linkedin.com/in/miquel-gomez-corral}}\\\href{https://github.com/MiquelGomezCorral}{\nolinkurl{https://github.com/MiquelGomezCorral}}\\\href{https://miquelgc.net}{\nolinkurl{https://miquelgc.net}}\end{tabular}}
+
+\begin{document}
+
+\makecvtitle
+
+% ============================================================
+%     PROFILE STATEMENT
+% ============================================================
+
+\vspace{6pt}
+\small{AI engineer with an MSc in Artificial Intelligence and two years in industry. I began at Solver AI, training machine-learning models and neural networks for clients, and then moved to Vidext, where I work on an LLM product, its agent harness and internal automation. I did both while studying, which included an exchange semester at EPFL and ended with a master's thesis in reinforcement learning.}
+
+% ============================================================
+%     CORE COMPETENCIES
+% ============================================================
+
+\section{Core Competencies}
+\vspace{1pt}
+\begin{itemize}
+
+\item \textbf{Machine learning}: PyTorch, Hugging Face Transformers, scikit-learn, OpenCV, fine-tuning, reinforcement learning
+
+\item \textbf{Languages}: Python, TypeScript, JavaScript, SQL, C, C++, Java, C\#
+
+\item \textbf{LLM systems}: RAG, agents, MCP, LangChain, LangGraph, Vercel AI SDK, Braintrust, prompt engineering
+
+\item \textbf{Data and backend}: Pandas, NumPy, Matplotlib, Plotly, FastAPI, Docker, Git, Linux
+
+\item \textbf{Agentic development}: end-to-end feature delivery with coding agents (Claude Code, Codex, Pi) on my own multi-agent setup. From agreed requirements and design, they implement, review, iterate and live-test unattended until my final verification
+
+\item \textbf{Web}: React, Next.js, Tailwind CSS, Zustand
+
+\end{itemize}
+
+% ============================================================
+%     PROFESSIONAL EXPERIENCE
+% ============================================================
+
+\section{Professional Experience}
+\vspace{3pt}
+\begin{itemize}
+
+% --- Most Recent Role ---
+\item{\cventry{Dec 2025 - Present}{AI Automation Engineer}{Vidext}{Valencia, Spain}{}{\vspace{1pt}
+\begin{itemize}
+    \item Develop the company's core product, an \textbf{LLM agent} that generates complete courses and learning units on any topic.
+    \item \textbf{Harness and prompt engineering} for that agent, adapting and tuning the harness it runs on until its output is reliable.
+    \item Built \textbf{LLM agents} and \textbf{automation pipelines} for internal teams (agent orchestration, MCP tools, Vercel AI SDK), saving each user an estimated 5 hours a week.
+    \item Automated daily briefings, post-meeting summaries and a per-meeting Q\&A chat for the B2B account managers, saving each of them an estimated hour a day.
+    \item Set up a daily health check and a weekly report that monitor product performance.
+\end{itemize}}}
+
+\vspace{3pt}
+
+% --- Previous Role ---
+\item{\cventry{Jan 2025 - Dec 2025}{AI Engineer}{Solver AI}{Valencia, Spain}{}{\vspace{1pt}
+\begin{itemize}
+    \item Developed \textbf{AI models} from scratch on client data, such as a predictor of whether an industrial process's output will pass lab acceptance tests (94\%+ F1 score).
+    \item Built a \textbf{parser} that extracts teachers, groups and subjects from school timetables in arbitrary formats, recovering 97\%+ of the required data.
+    \item Took over a failing legacy project, fixed its code, database and data, and started building its replacement.
+    \item Fine-tuned language and computer-vision models, and wrote my \textbf{bachelor's thesis} at the company on document information extraction.
+\end{itemize}}}
+
+\vspace{3pt}
+
+% --- Earlier Role ---
+\item{\cventry{Jun 2024 - Sep 2024}{Web Developer Intern}{Vidext}{Valencia, Spain}{}{\vspace{1pt}
+\begin{itemize}
+    \item Built the company's landing page and an internal web application used by employees.
+\end{itemize}}}
+
+\end{itemize}
+
+% ============================================================
+%     EDUCATION
+% ============================================================
+
+\section{Education}
+\vspace{1pt}
+\begin{itemize}
+
+\item{\cventry{Sep 2025 - Dec 2026}{MSc in Artificial Intelligence, Pattern Recognition and Digital Imaging}{Universitat Politècnica de València (UPV)}{Valencia, Spain}{}{\vspace{1pt}
+Thesis: ``FARM, reward machines generated from plain language.'' Grade: 9.5/10.
+}}
+
+\vspace{3pt}
+
+\item{\cventry{Sep 2024 - Jan 2025}{International exchange semester}{École polytechnique fédérale de Lausanne (EPFL)}{Lausanne, Switzerland}{}{\vspace{1pt}
+Final year of the BSc.
+}}
+
+\vspace{3pt}
+
+\item{\cventry{Sep 2021 - Jun 2025}{BSc in Computer Engineering}{Universitat Politècnica de València (UPV)}{Valencia, Spain}{}{\vspace{1pt}
+High Academic Performance group (ARA). Thesis: visual document understanding, awarded honours. Grade: 9.1/10.
+}}
+
+\end{itemize}
+
+% ============================================================
+%     LANGUAGES
+% ============================================================
+
+\section{Languages}
+\vspace{1pt}
+\begin{itemize}
+\item {Spanish (native), Valencian (Catalan) (native), English (fluent).}
+\end{itemize}
+
+% ============================================================
+%     PROJECTS (in place of Publications: the CV lists none)
+% ============================================================
+
+\section{Projects}
+\vspace{1pt}
+\begin{itemize}
+\item \textbf{FARM: A Formal Approach to Reward Machine Generation in Reinforcement Learning}, master's thesis. Generates reward machines, the formal task descriptions that help a reinforcement-learning agent learn long tasks, from plain-language instructions. An LLM writes each machine and a critic verifies it. 265 of 266 were built correctly. \textit{Python, PyTorch, PPO, temporal logic (LTL), LLM.} \href{https://github.com/MiquelGomezCorral/FARM}{Code}
+\item \textbf{Visual document understanding}, bachelor's thesis at Solver AI, awarded honours. Extracts the fields of a document as structured data. Compares three approaches on the same documents, a cloud OCR service with an LLM, a fine-tuned OCR model and the end-to-end DONUT model. The fine-tuned OCR scored best, with a 98.6\% F1 score. \textit{PyTorch Lightning, DONUT, Azure OCR, fine-tuning, Docker.} \href{https://github.com/MiquelGomezCorral/TFG_Miquel}{Code}
+\item \textbf{Multimodal sexism detection in TikTok videos}, EXIST 2026 shared task. Classifies TikTok videos as sexist or not, my entry to an international shared task. The model combines text, video and physiological signals (EEG, eye tracking, heart rate) and reaches an 80.6\% macro F1 score. \textit{PyTorch, Transformers, XLM-RoBERTa, Qwen-VL.} \href{https://github.com/MiquelGomezCorral/ALC-Lab-Final}{Code}
+\item \textbf{Face detection from scratch (Viola-Jones)}, WIDER FACE dataset. Implements the complete method, from Haar features and AdaBoost training to a 28-stage cascade, and accelerates it with Numba to run in real time. \textit{Python, NumPy, Numba, OpenCV.} \href{https://github.com/MiquelGomezCorral/BIOM-Face-detection}{Code}
+\item \textbf{Road extraction from satellite images}, DeepGlobe dataset. Segments the roads in satellite images pixel by pixel. Trained and compared four architectures with several augmentations and loss functions. The best reached 0.62 IoU on the test set. \textit{PyTorch, UNet, FPN, PSPNet, SegFormer.} \href{https://github.com/MiquelGomezCorral/RFA-DeepGlobe-Road-Extraction}{Code}
+\item \textbf{Voice assistant}, local and cloud versions compared. Transcribes a spoken question, retrieves the answer from local documents and the web, and replies aloud. The local one answers three times faster and the cloud one is more accurate. \textit{Whisper, RAG, Kokoro TTS, AWS Polly, Streamlit.} \href{https://github.com/MiquelGomezCorral/HAIA-Cloud-Local-Voice-Assistant}{Code}
+\item \textbf{Brain-tumour survival prediction with missing scans}, BraTS and UPenn-GBM datasets. Predicts a brain-tumour patient's survival group from MRI scans and clinical data, designed to keep working when some scans are missing. Pretrained on one public dataset and transferred to the other. \textit{PyTorch, medical imaging, transfer learning, multi-GPU training.}
+\item \textbf{Crowd evacuation simulator}, agent-based modelling. Agent-based simulation of a crowd evacuating a building, in which each person plans a route to an exit. Used to compare room layouts, crowd sizes and numbers of exits. \textit{Python, Mesa, A*, BFS.} \href{https://github.com/MiquelGomezCorral/SMA-MultiAgent-Based-Crowd-Simulation}{Code}
+\item \textbf{Other projects}: \href{https://github.com/MiquelGomezCorral/TA-Spanish-Esperanto-Translator}{Spanish to Esperanto translator} (fine-tuned NLLB), \href{https://github.com/MiquelGomezCorral/TurboMino-Tetris-AI-BOT}{Tetris agent trained with PPO}, \href{https://github.com/MiquelGomezCorral/maikol-utils}{maikol-utils}, my Python utility package on PyPI.
+\end{itemize}
+
+% ============================================================
+%     HONORS AND AWARDS (optional)
+% ============================================================
+
+\enlargethispage{3\baselineskip}
+\section{Honors and Awards}
+\vspace{1pt}
+\begin{itemize}
+\item{\textbf{Best academic record} of my cohort, 2022-23 (UPV).}
+\item{\textbf{20+ honours grades} (Matrícula de Honor, awarded to at most 5\% of the students in a course).}
+\item{\textbf{Bachelor's thesis} awarded honours.}
+\end{itemize}
+
+% ============================================================
+%     COURSES
+% ============================================================
+
+\section{Courses}
+\vspace{1pt}
+\begin{itemize}
+\item {Deep Reinforcement Learning course, Hugging Face.}
+\end{itemize}
+
+% References section removed: no references were given, and his base CV has none.
+
+\end{document}

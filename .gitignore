@@ -50,3 +50,6 @@ build/
 *.swp
 Thumbs.db
 .DS_Store
+# Job search: other people's email addresses stay on this machine (this repository is public)
+job-search/contacts/
+__pycache__/

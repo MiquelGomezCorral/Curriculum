@@ -1,0 +1,664 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Job search table</title>
+<script>
+// Apply a saved theme before the first paint. Every artifact page on the hub shares this key.
+try { const saved = localStorage.getItem("artifact:theme"); if (saved) document.documentElement.dataset.theme = saved; } catch { /* storage blocked */ }
+</script>
+<style>
+/* Colour and type tokens copied from the agent-artifacts page engine (page.html), so this page matches the hub's pages. */
+:root{color-scheme:light;--bg:#f7f7f5;--card:#fff;--ink:#1d1d1f;--muted:#6b6b70;--line:#e3e3e0;--acc:#2f5bd3;
+--ok:#1f7a4d;--okbg:#e6f4ec;--bad:#b3261e;--badbg:#fbe9e7;--warn:#8a5a00;--warnbg:#fff4dc;
+--muted-tone:#5b5b66;--mutedbg:#ececf0}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark;--bg:#141416;--card:#1d1d21;
+--ink:#ececf0;--muted:#a0a0aa;--line:#2e2e34;--acc:#8fb0ff;--ok:#5fd394;--okbg:#16301f;
+--bad:#ff8a80;--badbg:#3a1a18;--warn:#ffcc66;--warnbg:#3a2e12;--muted-tone:#b9b9c4;--mutedbg:#2a2a30}}
+:root[data-theme="dark"]{color-scheme:dark;--bg:#141416;--card:#1d1d21;--ink:#ececf0;--muted:#a0a0aa;--line:#2e2e34;
+--acc:#8fb0ff;--ok:#5fd394;--okbg:#16301f;--bad:#ff8a80;--badbg:#3a1a18;--warn:#ffcc66;
+--warnbg:#3a2e12;--muted-tone:#b9b9c4;--mutedbg:#2a2a30}
+
+*{box-sizing:border-box}
+/* The display rules below would otherwise beat the hidden attribute. */
+[hidden]{display:none!important}
+html{background:var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+a{color:var(--acc)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+svg.icon{width:16px;height:16px;flex:none;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+main{max-width:1440px;margin:0 auto;padding:20px 16px 64px}
+
+/* Header: the title and one quiet line, the theme switch at the right. */
+.top{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:18px}
+h1{font-size:26px;line-height:1.25;margin:0 0 4px}
+.sub{color:var(--muted);font-size:14px;margin:0}
+.plain{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink);cursor:pointer;white-space:nowrap}
+.plain.square{flex:none;width:40px;padding:0}
+@media (hover:hover){.plain:hover{background:var(--mutedbg)}}
+.plain:active{scale:.97}
+
+/* Data-set switch: radio buttons drawn as one row of options; the chosen one is filled. */
+.sets{display:flex;flex-wrap:wrap;gap:8px;border:0;margin:0 0 16px;padding:0}
+.sets label{position:relative}
+.sets span.opt{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;white-space:nowrap}
+@media (hover:hover){.sets input:not(:checked)+span.opt:hover{background:var(--mutedbg)}}
+.sets input:checked+span.opt{background:var(--acc);border-color:var(--acc);color:var(--card);font-weight:600}
+.sets input:focus-visible+span.opt{outline:2px solid var(--acc);outline-offset:2px}
+.sets .n{font-variant-numeric:tabular-nums;color:var(--muted);font-weight:400}
+.sets input:checked+span.opt .n{color:inherit}
+
+/* Search and filters. */
+/* Search on its own line, so the filter buttons get the full width and fit one row at 1280 px. */
+.tools{display:grid;gap:12px;margin-bottom:12px}
+.tools>:first-child{max-width:28rem}
+.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px}
+.field{position:relative}
+.field .lead{position:absolute;left:12px;top:12px;color:var(--muted);pointer-events:none}
+#q{width:100%;min-height:40px;padding:6px 44px 6px 36px;border:1px solid var(--line);border-radius:8px;background:var(--card)}
+#q::-webkit-search-cancel-button{appearance:none}
+#q::placeholder{color:var(--muted)}
+#clear{position:absolute;right:0;top:0;width:40px;min-height:40px;border:0;background:none;color:var(--muted);display:grid;place-items:center;cursor:pointer;border-radius:8px}
+#clear:hover{color:var(--ink)}
+.filters{position:relative;display:flex;flex-wrap:wrap;gap:8px}
+details.filter>summary{list-style:none;display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 10px 6px 14px;border:1px solid var(--line);border-radius:8px;background:var(--card);cursor:pointer;white-space:nowrap}
+details.filter>summary::-webkit-details-marker{display:none}
+@media (hover:hover){details.filter>summary:hover{background:var(--mutedbg)}}
+details.filter[open]>summary{border-color:var(--acc)}
+details.filter>summary .icon{color:var(--muted)}
+@media (prefers-reduced-motion:no-preference){details.filter>summary .icon{transition:rotate .15s}}
+details.filter[open]>summary .icon{rotate:180deg}
+.count-badge{min-width:20px;padding:0 6px;border-radius:999px;background:var(--acc);color:var(--card);font-size:12px;font-weight:600;line-height:20px;text-align:center;font-variant-numeric:tabular-nums}
+/* The panel opens under the whole group of filter buttons, over the content below, so it never
+   hides another filter button and opening it moves nothing. */
+.panel{position:absolute;top:100%;left:0;right:0;z-index:5;margin-top:6px;padding:10px 14px 12px;max-height:min(60vh,420px);overflow:auto;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,.18)}
+.panel .help{margin:0 0 8px;color:var(--muted);font-size:13px;max-width:75ch}
+.panel ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(14rem,1fr));gap:0 16px}
+/* Top-aligned, so a choice that wraps keeps its box and count on its first line. */
+.panel label{display:flex;align-items:flex-start;gap:8px;min-height:32px;padding:4px 0;line-height:23px;cursor:pointer}
+.panel input{width:16px;height:16px;margin:3.5px 0 0;accent-color:var(--acc);flex:none}
+.panel .c{margin-left:auto;color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}
+label.min{display:inline-flex;align-items:center;gap:8px;min-height:40px;white-space:nowrap}
+label.min input{width:5em;min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);font-variant-numeric:tabular-nums}
+
+/* The match count, the card layout's sort choice and the reset button. */
+.summary{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:4px 0 10px}
+#count{margin:0 auto 0 0;font-variant-numeric:tabular-nums}
+.sortbar{display:none;align-items:center;gap:8px}
+.sortbar select{min-height:40px;padding:6px 10px;border:1px solid var(--line);border-radius:8px;background:var(--card);max-width:16rem}
+
+/* The table. Long text is cut to two lines; the row's details show it in full. Columns marked
+   "wide" move into the details below 1360 px, so no list needs a sideways scroll. */
+.wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+@media (max-width:1359px){#table .wide{display:none}}
+#table{width:100%;border-collapse:collapse;font-size:14px}
+#table th,#table td{text-align:left;vertical-align:top;padding:8px 10px;border-bottom:1px solid var(--line);overflow-wrap:break-word}
+#table thead th{color:var(--muted);font-weight:600;white-space:nowrap}
+#table thead th:has(>button){padding:0}
+button.sort{display:flex;align-items:center;gap:4px;width:100%;min-height:36px;padding:8px 10px;border:0;background:none;color:inherit;font-weight:600;text-align:left;cursor:pointer;white-space:nowrap}
+button.sort:hover{color:var(--ink)}
+button.sort .icon{width:14px;height:14px}
+.si-up,.si-down,th[aria-sort] .si-none{display:none}
+.si-none{opacity:.45}
+th[aria-sort=ascending] .si-up,th[aria-sort=descending] .si-down{display:block}
+th[aria-sort]{color:var(--ink)}
+#table tbody th{font-weight:600;min-width:10rem}
+.prim{display:flex;align-items:flex-start;gap:6px}
+.prim>a,.prim>span{padding-top:2px}
+button.exp{flex:none;display:grid;place-items:center;width:28px;height:28px;margin:-2px 0 0 -4px;border:0;border-radius:6px;background:none;color:var(--muted);cursor:pointer}
+@media (hover:hover){button.exp:hover{background:var(--mutedbg);color:var(--ink)}}
+@media (prefers-reduced-motion:no-preference){button.exp .icon{transition:rotate .15s}}
+button.exp[aria-expanded=true] .icon{rotate:90deg}
+/* Right padding = header button padding + sort icon + gap, so numbers end under the header word. */
+#table td.k-number{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap;padding-right:28px}
+#table thead th.k-number button.sort{justify-content:flex-end}
+#table td.k-date{white-space:nowrap;font-variant-numeric:tabular-nums}
+.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden;min-width:12rem;max-width:34rem}
+td.k-wrap{min-width:12rem;max-width:40rem}
+/* Names and short text stop after two lines with "…"; the title and the row's details hold all of it. */
+.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+/* Links in a row stay on one line, cut with "…"; their title holds the whole address. */
+#table tr.row td a{display:inline-block;max-width:12rem;overflow:hidden;white-space:nowrap;text-overflow:ellipsis;vertical-align:top}
+.dash{color:var(--muted)}
+td.k-list{min-width:10rem}
+ul.list{list-style:none;margin:0;padding:0}
+.pill{display:inline-block;font-size:12px;font-weight:600;padding:1px 8px;border-radius:999px;white-space:nowrap;color:var(--tone);background:var(--tonebg)}
+.ok{--tone:var(--ok);--tonebg:var(--okbg)}.bad{--tone:var(--bad);--tonebg:var(--badbg)}
+.warn{--tone:var(--warn);--tonebg:var(--warnbg)}.muted{--tone:var(--muted-tone);--tonebg:var(--mutedbg)}
+tr.more>td{background:var(--bg);padding:12px 16px 16px 44px}
+tr.more dl{margin:0;display:grid;grid-template-columns:minmax(8rem,14rem) minmax(0,1fr);gap:6px 16px;max-width:75rem}
+tr.more dt{color:var(--muted);font-size:13px;font-weight:600}
+tr.more dd{margin:0;overflow-wrap:break-word}
+#table tbody tr:last-child>*{border-bottom:0}
+#more{margin-top:12px}
+.note{margin:16px 0;color:var(--muted)}
+#none strong{color:var(--ink)}
+
+/* Below 1200 px each row becomes a card with its short fields side by side, so nothing scrolls
+   sideways; sorting moves to the "Sort by" choice. An open row and its details form one card.
+   The widest table (Jobs, every row drawn) needs about 1060 px of screen; 1200 leaves room for longer names. */
+@media (max-width:1199px){
+.sortbar{display:flex}
+.wrap{overflow:visible;border:0;border-radius:0;background:none}
+#table,#table tbody,#table tr,#table td,#table tbody th{display:block}
+#table thead{display:none}
+#table tr.row{display:grid;grid-template-columns:repeat(auto-fill,minmax(9rem,1fr));column-gap:12px;margin-bottom:10px;padding:8px 12px 10px;background:var(--card);border:1px solid var(--line);border-radius:10px}
+#table tr.row:has(+tr.more:not([hidden])){margin-bottom:0;border-radius:10px 10px 0 0}
+#table tbody th,#table td.k-clamp,#table td.k-wrap{grid-column:1/-1}
+#table th,#table td{border:0;padding:4px 0;min-width:0}
+#table td.k-number{text-align:left;padding-right:0}
+#table td[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:12px;font-weight:600}
+#table tr.row td a{max-width:100%}
+.clamp,td.k-wrap,td.k-list{min-width:0;max-width:none}
+#table tr.more{margin:0 0 10px;border:1px solid var(--line);border-top:0;border-radius:0 0 10px 10px;overflow:hidden}
+#table tr.more>td{padding:10px 12px 12px}
+}
+
+/* Phones. */
+@media (max-width:640px){
+.top{margin-bottom:14px}
+h1{font-size:22px}
+.panel label{min-height:40px;padding:8px 0}
+tr.more dl{grid-template-columns:minmax(0,1fr);gap:2px}
+tr.more dd+dt{margin-top:8px}
+}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+<symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></symbol>
+<symbol id="i-chev-right" viewBox="0 0 24 24"><path d="m9 18 6-6-6-6"/></symbol>
+<symbol id="i-chev-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+<symbol id="i-none" viewBox="0 0 24 24"><path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/></symbol>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="m5 12 7-7 7 7"/><path d="M12 19V5"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M12 5v14"/><path d="m19 12-7 7-7-7"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+</svg>
+<main>
+  <header class="top">
+    <div>
+      <h1>Job search table</h1>
+      <p class="sub" id="built"></p>
+    </div>
+    <button type="button" class="plain square" id="theme"></button>
+  </header>
+
+  <p class="note" id="nodata" hidden>No data yet. Run <code>python3 job-search/pages/build_pages.py</code> to fill this page.</p>
+
+  <div id="app" hidden>
+    <fieldset class="sets" id="sets"><legend class="vh">List to show</legend></fieldset>
+
+    <div class="note" id="none" hidden><p><strong id="none-title"></strong></p><p id="none-hint"></p></div>
+
+    <div id="view">
+    <div class="tools">
+      <div>
+        <label class="lbl" for="q">Search</label>
+        <div class="field">
+          <svg class="icon lead" aria-hidden="true"><use href="#i-search"/></svg>
+          <input id="q" type="search" placeholder="Words to find in any column…" autocomplete="off" spellcheck="false" enterkeyhint="search">
+          <button type="button" id="clear" aria-label="Clear search" title="Clear search" hidden><svg class="icon" aria-hidden="true"><use href="#i-x"/></svg></button>
+        </div>
+      </div>
+      <div>
+        <span class="lbl" id="filters-label">Filters</span>
+        <div class="filters" id="filters" role="group" aria-labelledby="filters-label"></div>
+      </div>
+    </div>
+
+    <div class="summary">
+      <p id="count" role="status"></p>
+      <div class="sortbar"><label for="sortpick">Sort by</label><select id="sortpick"></select></div>
+      <button type="button" class="plain" id="reset">Reset view</button>
+    </div>
+
+    <!-- A Tab stop only while it scrolls sideways; syncScrollStop() decides. -->
+    <div class="wrap" id="wrap" role="region" aria-labelledby="caption">
+      <table id="table"><caption id="caption" class="vh"></caption><thead></thead><tbody></tbody></table>
+    </div>
+    <button type="button" class="plain" id="more" hidden></button>
+    <p class="note" id="empty" hidden></p>
+    </div>
+  </div>
+</main>
+
+<script type="application/json" id="table-data">null</script>
+<script>
+"use strict";
+// Data comes from build_pages.py: { built, files, sets: [{ id, label, noun, empty, columns, filters, sort, tiebreak, details, rows }] }.
+// A column is { key, label, kind: text|wrap|clamp|list|chip|number|date, table (false = details only),
+// wide (true = in the table only from 1360 px), link, sortKey, sortWords, tones }.
+// A filter is { key, label, order, help } over row[key] (a value or a list), or { kind: "min", key, label } for a lowest number.
+// `empty` is the line shown when a list has no rows yet: where its rows come from.
+// `details` (optional) is the order of a row's details: [{ keys, when }]; a group with `when` is drawn only
+// for rows where row[when] is true. Without it the details list every column in column order.
+const DATA = JSON.parse(document.getElementById("table-data").textContent);
+const THEME_KEY = "artifact:theme";
+const root = document.documentElement;
+const $ = (id) => document.getElementById(id);
+const collator = new Intl.Collator("en", { numeric: true, sensitivity: "base" });
+const fold = (value) => String(value).normalize("NFD").replace(/\p{Diacritic}/gu, "").toLowerCase();
+const asList = (value) => (Array.isArray(value) ? value : value == null || value === "" ? [] : [value]);
+const asText = (value) => asList(value).join(", ");
+const LINK_IN_TEXT = /https?:\/\/[^\s<>"'()]+|[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g;
+
+const SETS = DATA?.sets ?? [];
+const PAGE_SIZE = 50;  // rows drawn at once; "Show more" adds the next ones
+const views = {};  // per set id: { q, chosen: { key: Set }, min: { key: number|null }, sort: { key, dir } }
+let set = null;    // the set on screen
+let drawLimit = PAGE_SIZE;
+
+// ========= Small DOM helpers =========
+function el(tag, attrs = {}, ...children) {
+  const node = document.createElement(tag);
+  for (const [name, value] of Object.entries(attrs)) node.setAttribute(name, value);
+  node.append(...children);
+  return node;
+}
+
+function icon(name, extra = "") {
+  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  svg.setAttribute("class", `icon ${extra}`.trim());
+  svg.setAttribute("aria-hidden", "true");
+  const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+  use.setAttribute("href", `#i-${name}`);
+  svg.append(use);
+  return svg;
+}
+
+function link(href, label) {
+  return el("a", { href, target: "_blank", rel: "noopener noreferrer", title: href }, label);
+}
+
+// An empty field: a muted dash that a screen reader hears as "not given".
+function dash() {
+  return [el("span", { class: "dash", "aria-hidden": "true" }, "—"), el("span", { class: "vh" }, "not given")];
+}
+
+function shortUrl(url) {
+  try { return new URL(url).hostname.replace(/^www\./, ""); } catch { return url; }
+}
+
+// Text with every web address turned into a short link that opens in a new tab,
+// and every email address into a mail link.
+function richText(text) {
+  const frag = document.createDocumentFragment();
+  let last = 0;
+  for (const match of text.matchAll(LINK_IN_TEXT)) {
+    const found = match[0].replace(/[.,;:!?]+$/, "");
+    const anchor = found.startsWith("http") ? link(found, shortUrl(found)) : el("a", { href: `mailto:${found}`, title: found }, found);
+    frag.append(text.slice(last, match.index), anchor);
+    last = match.index + found.length;
+  }
+  frag.append(text.slice(last));
+  return frag;
+}
+
+// ========= Theme: follows the system until the reader picks the other one =========
+const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const renderedTheme = () => root.dataset.theme ?? (systemDark.matches ? "dark" : "light");
+
+function showThemeButton() {
+  const dark = renderedTheme() === "dark";
+  const button = $("theme");
+  button.replaceChildren(icon(dark ? "sun" : "moon"));
+  button.setAttribute("aria-label", `Switch to ${dark ? "light" : "dark"} theme`);
+  button.title = button.getAttribute("aria-label");
+}
+
+$("theme").addEventListener("click", () => {
+  const target = renderedTheme() === "dark" ? "light" : "dark";
+  const system = systemDark.matches ? "dark" : "light";
+  // Picking the system's own theme goes back to following the system.
+  if (target === system) delete root.dataset.theme;
+  else root.dataset.theme = target;
+  try {
+    if (root.dataset.theme) localStorage.setItem(THEME_KEY, root.dataset.theme);
+    else localStorage.removeItem(THEME_KEY);
+  } catch { /* storage blocked: the choice lasts for this visit */ }
+  showThemeButton();
+});
+systemDark.addEventListener("change", showThemeButton);
+addEventListener("storage", (event) => {
+  if (event.key !== THEME_KEY) return;
+  if (event.newValue) root.dataset.theme = event.newValue;
+  else delete root.dataset.theme;
+  showThemeButton();
+});
+showThemeButton();
+
+// ========= View state, kept in the address after # =========
+function defaultView(s) {
+  const view = { q: "", chosen: {}, min: {}, sort: { ...s.sort } };
+  for (const f of s.filters) {
+    if (f.kind === "min") view.min[f.key] = null;
+    else view.chosen[f.key] = new Set();
+  }
+  return view;
+}
+
+function readHash() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  const s = SETS.find((x) => x.id === params.get("set")) ?? SETS[0];
+  const view = defaultView(s);
+  view.q = params.get("q") ?? "";
+  for (const f of s.filters) {
+    if (f.kind === "min") {
+      const number = parseFloat(params.get(`min-${f.key}`));
+      view.min[f.key] = Number.isFinite(number) ? number : null;
+    } else view.chosen[f.key] = new Set(params.getAll(`f-${f.key}`));
+  }
+  if (s.columns.some((c) => c.key === params.get("sort") && c.table !== false)) {
+    view.sort = { key: params.get("sort"), dir: params.get("dir") === "desc" ? "desc" : "asc" };
+  }
+  views[s.id] = view;
+  return s;
+}
+
+function writeHash() {
+  const view = views[set.id];
+  const params = new URLSearchParams({ set: set.id });
+  if (view.q) params.set("q", view.q);
+  for (const f of set.filters) {
+    if (f.kind === "min") { if (view.min[f.key] != null) params.set(`min-${f.key}`, view.min[f.key]); }
+    else for (const value of view.chosen[f.key]) params.append(`f-${f.key}`, value);
+  }
+  if (view.sort.key !== set.sort.key || view.sort.dir !== set.sort.dir) {
+    params.set("sort", view.sort.key);
+    params.set("dir", view.sort.dir);
+  }
+  history.replaceState(null, "", `#${params}`);
+}
+
+// ========= Building a set's table, filters and sort choice =========
+const tableColumns = () => set.columns.filter((c) => c.table !== false);
+const cellClass = (col) => `k-${col.kind ?? "text"}${col.wide ? " wide" : ""}`;
+
+function buildHead() {
+  const row = el("tr");
+  for (const col of tableColumns()) {
+    const button = el("button", { type: "button", class: "sort" }, col.label);
+    button.append(icon("none", "si si-none"), icon("up", "si si-up"), icon("down", "si si-down"));
+    row.append(el("th", { scope: "col", "data-key": col.key, class: cellClass(col) }, button));
+  }
+  $("table").tHead.replaceChildren(row);
+}
+
+function bodyCell(row, col) {
+  const td = el("td", { "data-label": col.label, class: cellClass(col) });
+  const value = row[col.key];
+  const text = asText(value);
+  // An empty field keeps its cell and shows a dash, so every card of a list has its fields in the same places.
+  if (!text) td.append(...dash());
+  else if (col.kind === "list") td.append(el("ul", { class: "list" }, ...asList(value).map((v) => el("li", {}, v))));
+  else if (col.kind === "chip") td.append(el("span", { class: `pill ${col.tones?.[value] ?? "muted"}` }, value));
+  else if (["number", "date", "wrap"].includes(col.kind)) td.append(richText(text));
+  else td.append(el("div", { class: col.kind === "clamp" ? "clamp" : "cut", title: text }, richText(text)));
+  return td;
+}
+
+// Rows are built once per set and then only moved, so open details survive sorting and filtering.
+function prepareRows() {
+  if (set.entries) return;
+  const columns = tableColumns();
+  set.entries = set.rows.map((row, index) => {
+    const name = asText(row[columns[0].key]);
+    const more = el("tr", { class: "more", id: `more-${set.id}-${index}`, hidden: "" }, el("td", { colspan: columns.length }));
+    const toggle = el("button", {
+      type: "button", class: "exp", "aria-expanded": "false", "aria-controls": more.id,
+      "aria-label": `Details of ${name}`, title: "Show every field", "data-index": index,
+    }, icon("chev-right"));
+    const primary = columns[0].link && row[columns[0].link] ? link(row[columns[0].link], name) : el("span", {}, name);
+    primary.className = "cut";
+    primary.title = name;
+    const tr = el("tr", { class: "row" }, el("th", { scope: "row" }, el("div", { class: "prim" }, toggle, primary)));
+    for (const col of columns.slice(1)) tr.append(bodyCell(row, col));
+    const hay = fold(set.columns.map((c) => asText(row[c.key])).join(" "));
+    return { row, index, hay, tr, more };
+  });
+}
+
+// Every field is drawn, in one fixed order, a dash when empty, so no field moves between two rows of a list.
+function fillDetails(entry) {
+  const list = el("dl");
+  for (const group of set.details ?? [{ keys: set.columns.map((c) => c.key) }]) {
+    if (group.when && !entry.row[group.when]) continue;
+    for (const key of group.keys) {
+      const values = asList(entry.row[key]);
+      const dd = el("dd");
+      if (!values.length) dd.append(...dash());
+      values.forEach((value, i) => dd.append(...(i ? [el("br")] : []), richText(String(value))));
+      list.append(el("dt", {}, set.columns.find((c) => c.key === key).label), dd);
+    }
+  }
+  entry.more.firstChild.append(list);
+}
+
+function valueFilter(f, view) {
+  const counts = new Map();
+  for (const row of set.rows) for (const value of asList(row[f.key])) counts.set(String(value), (counts.get(String(value)) ?? 0) + 1);
+  const ordered = (f.order ?? []).filter((v) => counts.has(v));
+  const rest = [...counts.keys()].filter((v) => !ordered.includes(v)).sort(collator.compare);
+  const chosen = view.chosen[f.key];
+  const items = [...ordered, ...rest].map((value) => {
+    const box = el("input", { type: "checkbox", value });
+    box.checked = chosen.has(value);
+    box.addEventListener("change", () => {
+      if (box.checked) chosen.add(value);
+      else chosen.delete(value);
+      update();
+    });
+    return el("li", {}, el("label", {}, box, el("span", {}, value), el("span", { class: "c" }, String(counts.get(value)))));
+  });
+  const panel = el("div", { class: "panel" });
+  if (f.help) panel.append(el("p", { class: "help" }, f.help));
+  panel.append(el("ul", {}, ...items));
+  const badge = el("span", { class: "count-badge", hidden: "" });
+  const summary = el("summary", {}, el("span", {}, f.label), badge, icon("chev-down"));
+  return el("details", { class: "filter", "data-key": f.key }, summary, panel);
+}
+
+function minFilter(f, view) {
+  const input = el("input", { type: "number", min: "0", max: "100", step: "1", inputmode: "numeric" });
+  input.value = view.min[f.key] ?? "";
+  input.addEventListener("input", () => {
+    const number = parseFloat(input.value);
+    view.min[f.key] = Number.isFinite(number) ? number : null;
+    update();
+  });
+  return el("label", { class: "min" }, f.label, input);
+}
+
+function buildFilters() {
+  const view = views[set.id];
+  $("filters").replaceChildren(...set.filters.map((f) => (f.kind === "min" ? minFilter(f, view) : valueFilter(f, view))));
+}
+
+function sortWords(col) {
+  return col.sortWords ?? (col.kind === "number" ? ["lowest first", "highest first"] : ["A to Z", "Z to A"]);
+}
+
+function buildSortPicker() {
+  const options = tableColumns().flatMap((col) => {
+    const [up, down] = sortWords(col);
+    return [el("option", { value: `${col.key}:asc` }, `${col.label}, ${up}`), el("option", { value: `${col.key}:desc` }, `${col.label}, ${down}`)];
+  });
+  $("sortpick").replaceChildren(...options);
+}
+
+// ========= Filtering, sorting and drawing =========
+function passes(row, view) {
+  for (const f of set.filters) {
+    if (f.kind === "min") {
+      const lowest = view.min[f.key];
+      if (lowest != null && !(Number(row[f.key]) >= lowest)) return false;
+      continue;
+    }
+    const chosen = view.chosen[f.key];
+    if (chosen.size && !asList(row[f.key]).some((v) => chosen.has(String(v)))) return false;
+  }
+  return true;
+}
+
+// Missing values go last whichever way the column is sorted.
+function compareValues(a, b, sign) {
+  const missingA = !asList(a).length, missingB = !asList(b).length;
+  if (missingA || missingB) return missingA - missingB;
+  if (typeof a === "number" && typeof b === "number") return sign * (a - b);
+  return sign * collator.compare(asText(a), asText(b));
+}
+
+// The table box is a Tab stop only while it has something to scroll sideways.
+function syncScrollStop() {
+  const wrap = $("wrap");
+  if (wrap.scrollWidth > wrap.clientWidth + 1) wrap.tabIndex = 0;
+  else wrap.removeAttribute("tabindex");
+}
+
+// Draws the first PAGE_SIZE matching rows; `more` adds the next PAGE_SIZE and moves focus to the first new row.
+function update({ more = false } = {}) {
+  const view = views[set.id];
+  const words = fold(view.q).split(/\s+/).filter(Boolean);
+  const shown = set.entries.filter((e) => words.every((w) => e.hay.includes(w)) && passes(e.row, view));
+  const col = set.columns.find((c) => c.key === view.sort.key);
+  const key = col.sortKey ?? col.key, sign = view.sort.dir === "desc" ? -1 : 1;
+  const tie = (e) => asText(e.row[set.tiebreak] ?? "");
+  shown.sort((a, b) => compareValues(a.row[key], b.row[key], sign) || collator.compare(tie(a), tie(b)) || a.index - b.index);
+
+  const firstNew = more ? drawLimit : 0;
+  drawLimit = more ? drawLimit + PAGE_SIZE : PAGE_SIZE;
+  const drawn = shown.slice(0, drawLimit);
+  $("table").tBodies[0].replaceChildren(...drawn.flatMap((e) => [e.tr, e.more]));
+  const left = shown.length - drawn.length;
+  $("more").hidden = left <= 0;
+  $("more").textContent = `Show ${Math.min(PAGE_SIZE, left)} more`;
+  if (more) drawn[firstNew]?.tr.querySelector("button.exp").focus();
+
+  for (const th of $("table").tHead.rows[0].cells) {
+    if (th.dataset.key === view.sort.key) th.setAttribute("aria-sort", view.sort.dir === "desc" ? "descending" : "ascending");
+    else th.removeAttribute("aria-sort");
+  }
+  $("sortpick").value = `${view.sort.key}:${view.sort.dir}`;
+  for (const details of $("filters").querySelectorAll("details")) {
+    const n = view.chosen[details.dataset.key].size;
+    const badge = details.querySelector(".count-badge");
+    badge.hidden = !n;
+    badge.replaceChildren(String(n), el("span", { class: "vh" }, " chosen"));
+  }
+  const matches = shown.length === set.rows.length ? `${shown.length}` : `${shown.length} of ${set.rows.length}`;
+  const partly = drawn.length < shown.length ? `, first ${drawn.length} shown` : "";
+  $("count").textContent = `${matches} ${set.noun}${partly}`;
+  $("empty").hidden = shown.length > 0;
+  writeHash();
+  syncScrollStop();
+}
+
+function show(s) {
+  set = s;
+  views[s.id] ??= defaultView(s);
+  for (const input of $("sets").querySelectorAll("input")) input.checked = input.value === s.id;
+  // A list with no rows yet keeps its switch button and says where its rows will come from.
+  $("view").hidden = !s.rows.length;
+  $("none").hidden = !!s.rows.length;
+  if (!s.rows.length) {
+    $("none-title").textContent = `No ${s.noun} yet.`;
+    $("none-hint").textContent = s.empty ?? "";
+    writeHash();
+    return;
+  }
+  $("caption").textContent = s.label;
+  $("empty").textContent = `No ${s.noun} match the search and filters. Change them, or press Reset view.`;
+  buildHead();
+  prepareRows();
+  buildFilters();
+  buildSortPicker();
+  $("q").value = views[s.id].q;
+  $("clear").hidden = !$("q").value;
+  update();
+}
+
+// ========= Wiring =========
+function start() {
+  if (!SETS.length) { $("nodata").hidden = false; return; }
+  const built = new Intl.DateTimeFormat(undefined, { dateStyle: "medium", timeStyle: "short" }).format(new Date(DATA.built));
+  $("built").append(`Built ${built} from ${DATA.files} files · `, el("a", { href: "./" }, "Overview page"));
+  $("app").hidden = false;
+
+  for (const s of SETS) {
+    const input = el("input", { type: "radio", name: "set", value: s.id, class: "vh" });
+    input.addEventListener("change", () => show(s));
+    $("sets").append(el("label", {}, input, el("span", { class: "opt" }, s.label, el("span", { class: "n" }, String(s.rows.length)))));
+  }
+
+  let typing;
+  $("q").addEventListener("input", () => {
+    views[set.id].q = $("q").value;
+    $("clear").hidden = !$("q").value;
+    clearTimeout(typing);
+    typing = setTimeout(update, 120);
+  });
+  $("clear").addEventListener("click", () => {
+    $("q").value = "";
+    views[set.id].q = "";
+    $("clear").hidden = true;
+    $("q").focus();
+    update();
+  });
+  $("reset").addEventListener("click", () => {
+    views[set.id] = defaultView(set);
+    buildFilters();
+    $("q").value = "";
+    $("clear").hidden = true;
+    update();
+  });
+  $("sortpick").addEventListener("change", () => {
+    const [key, dir] = $("sortpick").value.split(":");
+    views[set.id].sort = { key, dir };
+    update();
+  });
+  // First press sorts A to Z or lowest first; each further press on the same column flips it.
+  $("table").tHead.addEventListener("click", (event) => {
+    const th = event.target.closest("th[data-key]");
+    if (!th) return;
+    const view = views[set.id];
+    const again = view.sort.key === th.dataset.key && view.sort.dir === "asc";
+    view.sort = { key: th.dataset.key, dir: again ? "desc" : "asc" };
+    update();
+  });
+  $("table").tBodies[0].addEventListener("click", (event) => {
+    const button = event.target.closest("button.exp");
+    if (!button) return;
+    const entry = set.entries[Number(button.dataset.index)];
+    const open = button.getAttribute("aria-expanded") !== "true";
+    if (open && !entry.more.firstChild.hasChildNodes()) fillDetails(entry);
+    entry.more.hidden = !open;
+    button.setAttribute("aria-expanded", String(open));
+  });
+  $("more").addEventListener("click", () => update({ more: true }));
+  addEventListener("resize", syncScrollStop);
+  // One filter panel open at a time; a click or focus elsewhere, or Escape, closes it.
+  const closePanelsOutside = (event) => {
+    for (const details of document.querySelectorAll("details.filter[open]")) if (!details.contains(event.target)) details.open = false;
+  };
+  document.addEventListener("click", closePanelsOutside);
+  document.addEventListener("focusin", closePanelsOutside);
+  document.addEventListener("keydown", (event) => {
+    const details = document.querySelector("details.filter[open]");
+    if (event.key !== "Escape" || !details) return;
+    details.open = false;
+    details.querySelector("summary").focus();
+  });
+  addEventListener("hashchange", () => show(readHash()));
+
+  show(readHash());
+}
+
+start();
+</script>
+</body>
+</html>
