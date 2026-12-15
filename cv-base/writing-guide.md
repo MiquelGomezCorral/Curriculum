@@ -103,3 +103,21 @@ Stay close to the base. Change words, not structure.
 - Two pages, built twice, no overfull lines.
 - The text still extracts in reading order (`pdftotext cv_en.pdf -`).
 - Read every bullet against section 1. If it explains, rewrite it.
+
+## 9. Cover letters and application emails
+
+Small and clear: a letter is about 200 words on one page, an email about 170. Same voice as section 1.
+
+- **Open with why I write.** I am looking for my next position, and where I saw the role. Not "I am
+  interested in the position".
+- **Offer, do not list.** Each paragraph starts from something the company needs, taken from its ad,
+  and says how I can help with it. What I did appears only as the reason I can.
+- **No employer names.** Say the work ("models built from scratch on clients' industrial data"), not
+  where it was done. The CV carries the names.
+- **Connect the ideas.** Join cause and result with "so", "because", "but". The gap and what I can do
+  today go in one sentence: "I have not worked on a vehicle yet, but today I can take the model work".
+  Never a row of separate facts.
+- **Say the gap plainly,** once, and claim nothing the application's CV does not back.
+- **The email follows the letter:** same opening, one paragraph of offer, the gap, the attachment. It is the
+  letter cut down, not a note that only points to it.
+- **Files:** the letter is `cover_letter.tex` and the email `email.md`, both in the application's folder.
