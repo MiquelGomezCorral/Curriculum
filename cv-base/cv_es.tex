@@ -1,0 +1,218 @@
+\documentclass{miquelcv}
+\usepackage[spanish,es-nolists]{babel}
+
+%% ════════════════════════════════════════════════════════════════════════════
+%%  BASE CV (Spanish), the translation of cv_en.tex: same entries, macros, links
+%%  and chips, only the prose in Spanish. Keep both files in step.
+%%  For a new application follow the three steps at the top of
+%%  bank_en.tex, then edit only the blocks marked SWAP.
+%%  Rule for every edit: reorder and reword true facts; never change a title,
+%%  a date or a number.
+%%  One column on purpose: every text reader gets the same order a person does.
+%%  Page 1 = experience and education. Page 2 = projects and skills.
+%% ════════════════════════════════════════════════════════════════════════════
+
+%% ─── FACTS TO FILL (leave empty to hide) ────────────────────────────────────
+\renewcommand{\cvcodelabel}{Código}
+\newcommand{\bscgrade}{9,1/10}
+\newcommand{\mscgrade}{9,5/10}
+\newcommand{\cvgrade}[1]{\ifdefempty{#1}{}{ Nota: #1.}}
+
+%% ─── PDF METADATA (read by parsers and search) ──────────────────────────────
+%% SWAP[metadata]: title and keywords follow the target role.
+\hypersetup{
+  pdftitle={Miquel Gómez Corral - CV - Ingeniero de IA y Machine Learning},
+  pdfauthor={Miquel Gómez Corral},
+  pdfsubject={Currículum vítae},
+  pdfkeywords={Ingeniero de IA, Ingeniero de Machine Learning, LLM, RAG, agentes de IA, visión por computador, Python, PyTorch}
+}
+
+\begin{document}
+
+%% ── HEADER ──────────────────────────────────────────────────────────────────
+{\color{cvdarkblue}\Huge\bfseries MIQUEL GÓMEZ CORRAL}
+
+\vspace{5pt}
+%% SWAP[headline]
+{\color{cvblue}\Large Ingeniero de IA y Machine Learning}
+
+\vspace{5pt}
+{\small\color{cvgray}
+Valencia, España\cvsep
+\href{mailto:miquelgc2003@gmail.com}{miquelgc2003@gmail.com}\cvsep
+\cvlink{\faLinkedin}{LinkedIn}{https://www.linkedin.com/in/miquel-gomez-corral}{miquel-gomez-corral}\cvsep
+\cvlink{\faGithub}{GitHub}{https://github.com/MiquelGomezCorral}{MiquelGomezCorral}\cvsep
+\cvlink{\faGlobe}{Web}{https://miquelgc.net}{miquelgc.net}}
+
+\vspace{8pt}
+%% SWAP[summary]: wording rules in writing-guide.md.
+Ingeniero de IA con un máster en Inteligencia Artificial y dos años en la industria. Empecé en Solver AI
+entrenando modelos de machine learning y redes neuronales para clientes, y luego pasé a Vidext, donde trabajo en
+un producto basado en LLM, el harness de su agente y la automatización interna. Compaginé ambos trabajos con los
+estudios, que incluyeron un semestre de intercambio en la EPFL y culminaron con un trabajo fin de máster sobre
+aprendizaje por refuerzo.
+
+%% ── EXPERIENCE ──────────────────────────────────────────────────────────────
+\cvsection{Experiencia}
+\newtimeline
+
+%% SWAP[bullets]: reorder bullets and chips so the target role's needs come first.
+%% Time savings are your own estimates: keep the word "estimado".
+\cventry{Dic 2025 - Actualidad}{Valencia, España}{dotgreen}%
+  {Ingeniero de automatización con IA}{Vidext}%
+  {\techstack{\techchip{TypeScript} \techchip{Next.js} \techchip{React} \techchip{Agent harness} \techchip{Prompt engineering} \techchip{Vercel AI SDK} \techchip{MCP} \techchip{Braintrust} \techchip{Git}}
+   \vspace{4pt}
+   \begin{itemize}[nosep, left=0pt]
+    \item Desarrollo el producto principal, un \textbf{agente LLM} que crea cursos completos y unidades didácticas de cualquier tema.
+    \item \textbf{Harness y prompt engineering} de ese agente, adaptando y ajustando su harness hasta que su salida sea fiable.
+    \item Creé \textbf{agentes LLM} y \textbf{pipelines de automatización} para equipos internos (orquestación de agentes, herramientas MCP, Vercel AI SDK), con un ahorro estimado de 5 horas a la semana por usuario.
+    \item Automaticé briefings diarios, resúmenes de cada reunión y un chat de preguntas y respuestas por reunión para los gestores de cuentas B2B, con un ahorro estimado de una hora al día para cada uno.
+    \item Puse en marcha una comprobación diaria del estado y un informe semanal que monitorizan el rendimiento del producto.
+   \end{itemize}}
+
+\cventry{Ene 2025 - Dic 2025}{Valencia, España}{dotgray}%
+  {Ingeniero en inteligencia artificial}{Solver AI}%
+  {\techstack{\techchip{Python} \techchip{PyTorch} \techchip{scikit-learn} \techchip{Pandas} \techchip{NumPy} \techchip{FastAPI}}
+   \vspace{4pt}
+   \begin{itemize}[nosep, left=0pt]
+    \item Desarrollé \textbf{modelos de IA} desde cero con datos de clientes, como un modelo que predice si la producción de un proceso industrial superará las pruebas de aceptación de laboratorio (F1 score del 94\% o más).
+    \item Creé un \textbf{parser} que extrae profesores, grupos y asignaturas de horarios escolares en cualquier formato y recupera el 97\% o más de los datos necesarios.
+    \item Asumí un proyecto heredado que fallaba, corregí su código, su base de datos y sus datos, y empecé a desarrollar su sustituto.
+    \item Hice fine-tuning de modelos de lenguaje y de visión por computador, y realicé en la empresa mi \textbf{TFG} sobre extracción de información de documentos.
+   \end{itemize}}
+
+\cventry{Jun 2024 - Sep 2024}{Valencia, España}{dotgray}%
+  {Desarrollador web en prácticas}{Vidext}%
+  {\techstack{\techchip{React} \techchip{Next.js} \techchip{TypeScript} \techchip{Tailwind} \techchip{Zustand}}
+   \vspace{4pt}
+   \begin{itemize}[nosep, left=0pt]
+    \item Creé la landing page de la empresa y una aplicación web para uso interno de los empleados.
+   \end{itemize}}
+
+\drawtimelinelines
+
+%% ── EDUCATION ───────────────────────────────────────────────────────────────
+\cvsection{Educación}
+\newtimeline
+
+\cventry{Sep 2025 - Dic 2026}{Valencia}{dotgray}%
+  {Máster en IA, Reconocimiento de Formas e Imagen Digital}{}%
+  {\textit{Universitat Politècnica de València (UPV).}
+   TFM: FARM, máquinas de recompensa a partir de lenguaje natural.\cvgrade{\mscgrade}\par\vspace{3pt}}
+
+\cventry{Sep 2024 - Ene 2025}{Lausana, Suiza}{dotgray}%
+  {Semestre de intercambio internacional}{}%
+  {\textit{École polytechnique fédérale de Lausanne (EPFL).}
+   Último curso del grado.\par\vspace{3pt}}
+
+\cventry{Sep 2021 - Jun 2025}{Valencia, España}{dotgray}%
+  {Grado en Ingeniería Informática}{}%
+  {\textit{Universitat Politècnica de València (UPV).}
+   Grupo de Alto Rendimiento Académico (ARA).
+   TFG: comprensión visual de documentos, con mención honorífica.\cvgrade{\bscgrade}}
+
+\drawtimelinelines
+
+%% ── AWARDS ──────────────────────────────────────────────────────────────────
+\cvsection{Premios}
+\begin{cvlist}
+  \item \textbf{Mejor expediente académico} de mi promoción, curso 2022-23 (UPV).
+  \item \textbf{+20 matrículas de honor} (se conceden como máximo al 5\% de los alumnos de una asignatura).
+  \item \textbf{Trabajo fin de grado} con mención honorífica.
+\end{cvlist}
+
+%% ── TECHNICAL SKILLS ────────────────────────────────────────────────────────
+%% SWAP[skills]: put the rows and items the ad names first; add nothing unproven.
+%% The "Agentic development" row is optional: see bank_en.tex.
+\cvsection{Habilidades técnicas}
+
+\skillrow{Lenguajes}{Python, TypeScript, JavaScript, SQL, C, C++, Java, C\#}
+\skillrow{Machine learning}{PyTorch, Hugging Face Transformers, scikit-learn, OpenCV, fine-tuning, reinforcement learning}
+\skillrow{Sistemas LLM}{RAG, agentes, MCP, LangChain, LangGraph, Vercel AI SDK, Braintrust, prompt engineering}
+\skillrow{Desarrollo con agentes}{entrega end-to-end de funcionalidades con agentes de código (Claude Code, Codex, Pi) en mi
+  sistema multiagente. Con requisitos y diseño acordados, implementan, revisan, iteran y prueban en vivo solos hasta mi verificación final}
+\skillrow{Datos y backend}{Pandas, NumPy, Matplotlib, Plotly, FastAPI, Docker, Git, Linux}
+\skillrow{Web}{React, Next.js, Tailwind CSS, Zustand}
+
+\newpage
+
+%% ── PROJECTS ────────────────────────────────────────────────────────────────
+%% SWAP[projects]: an application shows the ones that fit, best fit first, as many as page two holds.
+\cvsection{Proyectos}
+
+\cvproject{FARM: A Formal Approach to Reward Machine Generation in Reinforcement Learning}{Trabajo fin de máster}%
+  {\techstack{\techchip{Python} \techchip{PyTorch} \techchip{Reinforcement learning} \techchip{PPO} \techchip{Temporal logic (LTL)} \techchip{LLM}}
+   \vspace{3pt}
+   Genera, a partir de instrucciones en lenguaje natural, máquinas de recompensa, las descripciones formales de tareas
+   que ayudan a un agente de aprendizaje por refuerzo a aprender tareas largas. Un LLM escribe cada máquina y un crítico
+   la verifica. 265 de 266 se construyeron correctamente.
+   \cvcode{https://github.com/MiquelGomezCorral/FARM}}
+
+\cvproject{Comprensión visual de documentos}{Trabajo fin de grado en Solver AI, con mención honorífica}%
+  {\techstack{\techchip{PyTorch Lightning} \techchip{DONUT} \techchip{Azure OCR} \techchip{Fine-tuning} \techchip{Docker}}
+   \vspace{3pt}
+   Extrae los campos de un documento como datos estructurados. Compara tres enfoques sobre los mismos documentos, un
+   servicio de OCR en la nube con un LLM, un modelo de OCR con fine-tuning y el modelo end-to-end DONUT. El OCR con
+   fine-tuning obtuvo el mejor resultado, con un F1 score del 98,6\%.
+   \cvcode{https://github.com/MiquelGomezCorral/TFG_Miquel}}
+
+\cvproject{Detección multimodal de sexismo en vídeos de TikTok}{Tarea compartida EXIST 2026}%
+  {\techstack{\techchip{PyTorch} \techchip{Transformers} \techchip{XLM-RoBERTa} \techchip{Qwen-VL} \techchip{Multimodal}}
+   \vspace{3pt}
+   Clasifica vídeos de TikTok como sexistas o no, mi participación en una tarea compartida internacional. El modelo
+   combina texto, vídeo y señales fisiológicas (EEG, seguimiento ocular, frecuencia cardíaca) y alcanza un macro F1
+   score del 80,6\%.
+   \cvcode{https://github.com/MiquelGomezCorral/ALC-Lab-Final}}
+
+\cvproject{Detección de caras desde cero (Viola-Jones)}{Dataset WIDER FACE}%
+  {\techstack{\techchip{Python} \techchip{NumPy} \techchip{Numba} \techchip{OpenCV} \techchip{AdaBoost} \techchip{Haar features}}
+   \vspace{3pt}
+   Implementa el método completo, desde las características de Haar y el entrenamiento con AdaBoost hasta una cascada
+   de 28 etapas, y lo acelera con Numba para que funcione en tiempo real.
+   \cvcode{https://github.com/MiquelGomezCorral/BIOM-Face-detection}}
+
+\cvproject{Extracción de carreteras en imágenes de satélite}{Dataset DeepGlobe}%
+  {\techstack{\techchip{PyTorch} \techchip{UNet} \techchip{FPN} \techchip{PSPNet} \techchip{SegFormer} \techchip{Semantic segmentation}}
+   \vspace{3pt}
+   Segmenta las carreteras de las imágenes de satélite píxel a píxel. Entrené y comparé cuatro arquitecturas con varias
+   técnicas de aumento de datos y funciones de pérdida. La mejor alcanzó un IoU de 0,62 en el conjunto de test.
+   \cvcode{https://github.com/MiquelGomezCorral/RFA-DeepGlobe-Road-Extraction}}
+
+\cvproject{Asistente de voz}{Comparación entre versión local y en la nube}%
+  {\techstack{\techchip{Whisper} \techchip{RAG} \techchip{Kokoro TTS} \techchip{AWS Polly} \techchip{Streamlit}}
+   \vspace{3pt}
+   Transcribe una pregunta hablada, recupera la respuesta de documentos locales y de la web, y responde en voz alta.
+   Hice una versión totalmente local y otra en la nube para compararlas. La local responde tres veces más rápido y la
+   de la nube es más precisa.
+   \cvcode{https://github.com/MiquelGomezCorral/HAIA-Cloud-Local-Voice-Assistant}}
+
+\cvproject{Predicción de supervivencia en tumores cerebrales cuando faltan resonancias}{Datasets BraTS y UPenn-GBM}%
+  {\techstack{\techchip{PyTorch} \techchip{Medical imaging} \techchip{Transfer learning} \techchip{Multi-GPU training}}
+   \vspace{3pt}
+   Predice el grupo de supervivencia de un paciente con tumor cerebral a partir de resonancias magnéticas y datos
+   clínicos, y está diseñado para seguir funcionando cuando falta alguna resonancia. Preentrenado en un dataset público
+   y transferido al otro.}
+
+\cvproject{Simulador de evacuación de multitudes}{Modelado basado en agentes}%
+  {\techstack{\techchip{Python} \techchip{Mesa} \techchip{Agent-based simulation} \techchip{A*} \techchip{BFS}}
+   \vspace{3pt}
+   Simulación basada en agentes de la evacuación de un edificio, en la que cada persona planifica una ruta hasta una
+   salida. La usé para comparar distribuciones de salas, tamaños de multitud y números de salidas.
+   \cvcode{https://github.com/MiquelGomezCorral/SMA-MultiAgent-Based-Crowd-Simulation}}
+
+\cvproject{Otros proyectos}{}%
+  {\href{https://github.com/MiquelGomezCorral/TA-Spanish-Esperanto-Translator}{Traductor de español a esperanto} (NLLB con fine-tuning)\cvsep
+   \href{https://github.com/MiquelGomezCorral/TurboMino-Tetris-AI-BOT}{Agente de Tetris entrenado con PPO}\cvsep
+   \href{https://github.com/MiquelGomezCorral/maikol-utils}{maikol-utils}, mi paquete de utilidades de Python en PyPI.}
+
+%% ── LANGUAGES ───────────────────────────────────────────────────────────────
+\cvsection{Idiomas}
+{\small \textbf{Español:} nativo\cvsep \textbf{Valenciano (catalán):} nativo\cvsep \textbf{Inglés:} fluido\par}\vspace{2pt}
+
+%% ── COURSES ─────────────────────────────────────────────────────────────────
+\cvsection{Cursos}
+{\small Curso de Deep Reinforcement Learning, Hugging Face\par}
+
+%% SWAP[extras]: availability, relocation, interests. Blocks in bank_en.tex.
+
+\end{document}

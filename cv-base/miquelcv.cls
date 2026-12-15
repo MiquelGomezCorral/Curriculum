@@ -169,7 +169,9 @@
 }
 % Repository link that closes a project description: icon and the word "Code" on one
 % line, full URL in the link target.
-\newcommand{\cvcode}[1]{\mbox{\cvlink{\faGithub}{GitHub}{#1}{Code}}}
+% The label is a command so a CV in another language can rename it.
+\newcommand{\cvcodelabel}{Code}
+\newcommand{\cvcode}[1]{\mbox{\cvlink{\faGithub}{GitHub}{#1}{\cvcodelabel}}}
 
 %% ─── PROJECT ────────────────────────────────────────────────────────────────
 % Usage: \cvproject{name}{context or stack}{description}
